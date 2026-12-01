@@ -1,0 +1,11 @@
+{
+  "tipo": "dado",
+  "etiqueta": "Dado do dia · 01/12",
+  "titulo": "O carrinho do mercado *encheu*. Sua gôndola acompanha?",
+  "numero": "+5,75%",
+  "numero_legenda": "consumo nos lares em outubro, ante outubro de 2025",
+  "corpo": ["Maior alta para outubro desde 2023", "Abras projeta +10% no consumo das festas", "Tomate subiu 89,75% no ano: o custo muda rápido"],
+  "solucao": "Veja o alerta de pré-ruptura no *Oceano de Compras*.",
+  "fonte": "Fonte: Abras, dados de out/2026, divulgado em 26/11/2026",
+  "rodape": "Mande para quem faz as compras"
+}
