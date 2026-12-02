@@ -1,0 +1,11 @@
+{
+  "tipo": "noticia",
+  "etiqueta": "Radar do Empresário · 02/12",
+  "titulo": "A economia *encolheu* no 3º trimestre. Seu caixa já sabe?",
+  "numero": "-0,4%",
+  "numero_legenda": "PIB do 3º tri de 2026 ante o 2º tri",
+  "corpo": ["Primeira queda trimestral desde 2021", "Veio pior do que o mercado esperava", "Ante o 3º tri de 2025, ainda alta de 1,1%"],
+  "solucao": "Acompanhe o fluxo de caixa no *Oceanos Financeiro*.",
+  "fonte": "Fonte: IBGE, PIB do 3º tri/2026, divulgado em 02/12/2026",
+  "rodape": "Mande para o seu sócio"
+}
