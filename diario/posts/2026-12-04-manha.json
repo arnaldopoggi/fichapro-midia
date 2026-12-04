@@ -1,0 +1,11 @@
+{
+  "tipo": "noticia",
+  "etiqueta": "Radar do Empresário · 04/12",
+  "titulo": "Em janeiro a CBS *substitui PIS e Cofins*. Seu preço já sabe?",
+  "numero": "28 dias",
+  "numero_legenda": "até 1º/01/2027, quando a CBS entra no lugar do PIS e da Cofins",
+  "corpo": ["Governo mudou regras de nota e crédito em 02/12", "Nota de pagamento antecipado: até 5 dias", "Fazenda diz que não há imposto novo"],
+  "solucao": "Veja o preço de hoje e a estimativa de 2027 no *Preço Certo*.",
+  "fonte": "Fonte: Receita Federal e CGIBS (Decreto 13.194 e Resolução CGIBS 23), publicados em 02/12/2026",
+  "rodape": "Mande para o seu contador"
+}
