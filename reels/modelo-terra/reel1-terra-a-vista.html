@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Terra à Vista Reel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;background:#000;overflow:hidden}
+  #root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Plus Jakarta Sans',sans-serif;color:#fff}
+  .layer{position:absolute;inset:0}
+  #base{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;z-index:0}
+  #storm,#rain,#sun{z-index:5 !important}
+  #flash{z-index:30 !important}
+  .backdrop{z-index:12 !important}
+  .cut{z-index:14 !important}
+  #pip{z-index:20 !important}
+  #endcard{z-index:25 !important}
+  /* tempestade */
+  #storm{background:linear-gradient(180deg,rgba(10,30,60,.55),rgba(5,20,40,.35));opacity:0}
+  #rain{background-image:repeating-linear-gradient(105deg,rgba(255,255,255,0) 0 22px,rgba(200,225,255,.22) 22px 24px,rgba(255,255,255,0) 24px 70px);background-size:300px 300px;opacity:0;mix-blend-mode:screen}
+  #sun{background:radial-gradient(circle at 50% 0%,rgba(255,214,120,.45),rgba(255,214,120,0) 60%);opacity:0}
+  #flash{background:#fff;opacity:0}
+  /* faixa superior */
+  .topscrim{position:absolute;left:0;right:0;top:0;height:520px;background:linear-gradient(180deg,rgba(2,14,22,.85),rgba(2,14,22,0));opacity:0}
+  #hook{position:absolute;left:70px;right:70px;top:170px;opacity:0}
+  #hook .tag{display:inline-block;font-size:30px;font-weight:700;letter-spacing:.12em;color:#5ef2e9;border:2px solid rgba(94,242,233,.5);border-radius:999px;padding:10px 26px;margin-bottom:22px;background:rgba(4,18,26,.6)}
+  #hook h1{font-size:84px;line-height:1.02;font-weight:800;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+  #hook h1 em{font-style:normal;color:#5ef2e9}
+  #stamp{position:absolute;left:0;right:0;top:300px;text-align:center;font-size:150px;font-weight:800;line-height:.95;letter-spacing:-.02em;color:#fff;text-shadow:0 0 40px rgba(94,242,233,.9),0 10px 40px rgba(0,0,0,.6);opacity:0}
+  #stamp span{display:block;color:#ffd77a}
+  /* chips */
+  .chip{position:absolute;left:70px;top:190px;display:flex;align-items:center;gap:20px;font-size:52px;font-weight:800;background:rgba(4,18,26,.82);border:3px solid #5ef2e9;border-radius:28px;padding:22px 34px;box-shadow:0 20px 50px rgba(0,0,0,.45);opacity:0}
+  .chip i{font-style:normal;font-size:60px}
+  /* cutaway com celular */
+  .backdrop{background:radial-gradient(circle at 50% 40%,rgba(10,60,70,.92),rgba(2,10,16,.97));opacity:0}
+  .cut{opacity:0}
+  .label{position:absolute;left:60px;right:60px;top:110px;text-align:center}
+  .label small{display:block;font-size:30px;font-weight:700;letter-spacing:.14em;color:#5ef2e9;margin-bottom:12px}
+  .label b{display:block;font-size:66px;line-height:1.05;font-weight:800}
+  .phone{position:absolute;left:220px;top:380px;width:640px;height:1300px;border-radius:64px;background:#0b1116;border:14px solid #1d262d;box-shadow:0 40px 120px rgba(0,0,0,.7),0 0 0 3px #3a4650;overflow:hidden}
+  .phone .screen{position:absolute;left:0;top:0;width:612px;height:1272px;overflow:hidden;border-radius:50px}
+  .phone .screen img{position:absolute;left:0;top:0;width:612px;height:auto}
+  .phone .notch{position:absolute;left:50%;top:14px;width:170px;height:38px;margin-left:-85px;background:#05080a;border-radius:20px;z-index:3}
+  .hl{position:absolute;left:24px;right:24px;border:5px solid #ffd77a;border-radius:26px;box-shadow:0 0 0 2000px rgba(0,0,0,.35),0 0 30px rgba(255,215,122,.7);opacity:0;z-index:2}
+  .pip{position:absolute;right:46px;bottom:150px;width:250px;height:250px;border-radius:50%;overflow:hidden;border:6px solid #5ef2e9;box-shadow:0 20px 50px rgba(0,0,0,.6);opacity:0}
+  .pip video{position:absolute;left:-30px;top:-60px;width:310px;height:551px;object-fit:cover}
+  .pill{position:absolute;left:60px;right:60px;bottom:120px;text-align:center;opacity:0}
+  .pill span{display:inline-block;font-size:46px;font-weight:800;background:#5ef2e9;color:#04121a;border-radius:999px;padding:20px 40px}
+  #gratis{position:absolute;left:0;right:0;top:260px;text-align:center;opacity:0}
+  #gratis span{display:inline-block;font-size:150px;font-weight:800;color:#04121a;background:#5ef2e9;border-radius:40px;padding:10px 60px;transform:rotate(-4deg);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  /* final */
+  #endcard{position:absolute;left:0;right:0;bottom:0;height:820px;background:linear-gradient(180deg,rgba(2,14,22,0),rgba(2,14,22,.92) 30%,#03121a);opacity:0}
+  #endcard .inner{position:absolute;left:70px;right:70px;bottom:170px}
+  #endcard h2{font-size:96px;font-weight:800;line-height:1}
+  #endcard h2 em{font-style:normal;color:#5ef2e9}
+  #endcard .url{margin-top:26px;display:inline-block;font-size:48px;font-weight:800;color:#04121a;background:#5ef2e9;border-radius:22px;padding:18px 30px}
+  #endcard ul{list-style:none;margin-top:30px;font-size:38px;font-weight:700;line-height:1.55;color:#d7f6f4}
+  #endcard .note{margin-top:18px;font-size:26px;color:#8fb3b6}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-duration="32">
+  <video id="base" class="clip" data-start="0" data-duration="32" data-track-index="0" src="https://cdn.creativeclaw.co/u/7ff05181/videos/c11b71d5-94fc-4d31-ab51-780e111d504f.mp4" muted playsinline preload="auto"></video>
+  <audio id="voz" data-start="0" data-duration="32" data-track-index="1" src="https://cdn.creativeclaw.co/u/7ff05181/audio/2b4c2f33-5e2c-4ef1-acd1-fa4ced7349c0-transcribe.m4a" preload="auto"></audio>
+
+  <div id="ov" class="clip" data-start="0" data-duration="32" data-track-index="3" style="position:absolute;inset:0;z-index:10">
+  <div id="storm" class="layer"></div>
+  <div id="rain" class="layer"></div>
+  <div id="sun" class="layer"></div>
+  <div id="flash" class="layer"></div>
+
+  <div id="scrim1" class="topscrim"></div>
+  <div id="hook"><div class="tag">TERRA À VISTA</div><h1>Preso na <em>tempestade</em> das dívidas?</h1></div>
+  <div id="stamp">TERRA<span>À VISTA!</span></div>
+
+  <!-- corte 1: o app -->
+  <div id="bd1" class="layer backdrop"></div>
+  <div id="cut1" class="layer cut">
+    <div class="label"><small>CONHEÇA O APP</small><b>Terra à Vista</b></div>
+    <div class="phone"><div class="notch"></div><div class="screen"><img id="img1" src="https://cdn.creativeclaw.co/u/7ff05181/images/b19dde71-64a4-4b3e-862f-69edea765dbf.png"></div></div>
+  </div>
+
+  <div id="scrim2" class="topscrim"></div>
+  <div id="chip1" class="chip"><i>🏝️</i>Rumo à terra firme</div>
+
+  <!-- corte 2: funcionalidades -->
+  <div id="bd2" class="layer backdrop"></div>
+  <div id="cut2" class="layer cut">
+    <div class="label"><small id="lab2s">O QUE O APP FAZ</small><b id="lab2">Sem dívidas, com controle</b></div>
+    <div class="phone"><div class="notch"></div><div class="screen"><img id="img2" src="https://cdn.creativeclaw.co/u/7ff05181/images/b19dde71-64a4-4b3e-862f-69edea765dbf.png"><div id="hl2" class="hl" style="top:330px;height:300px"></div></div></div>
+  </div>
+
+  <div id="gratis"><span>GRÁTIS</span></div>
+
+  <!-- corte 3: começar -->
+  <div id="bd3" class="layer backdrop"></div>
+  <div id="cut3" class="layer cut">
+    <div class="label"><small>EM 3 MINUTOS</small><b>Cadastre-se e comece a jornada</b></div>
+    <div class="phone"><div class="notch"></div><div class="screen"><img id="img3" src="https://cdn.creativeclaw.co/u/7ff05181/images/b19dde71-64a4-4b3e-862f-69edea765dbf.png"><div id="hl3" class="hl" style="top:820px;height:140px"></div></div></div>
+  </div>
+
+  <div class="pip" id="pip"><video id="pipv" class="clip" data-start="0" data-duration="32" data-track-index="2" src="https://cdn.creativeclaw.co/u/7ff05181/videos/c11b71d5-94fc-4d31-ab51-780e111d504f.mp4" muted playsinline preload="auto"></video></div>
+
+  <div id="endcard"><div class="inner">
+    <h2>Terra <em>à Vista</em></h2>
+    <div class="url">terra.oceanosistemas.com.br</div>
+    <ul><li>✓ App gratuito para começar</li><li>✓ Sem senha de banco</li><li>✓ Não oferece empréstimos</li></ul>
+    <div class="note">Conteúdo educacional. Não é promessa de resultado.</div>
+  </div></div>
+</div>
+</div>
+
+<script>
+(function(){
+  var S = 612/860; // escala do print do site dentro da tela do celular
+  function y(px){ return -Math.round(px*S); }
+  var tl = gsap.timeline({paused:true});
+  // --- 0-9s: tempestade + gancho
+  tl.set('#storm',{opacity:1},0).set('#rain',{opacity:.9},0);
+  tl.fromTo('#rain',{backgroundPosition:'0px 0px'},{backgroundPosition:'-160px 2400px',ease:'none',duration:9},0);
+  tl.to('#scrim1',{opacity:1,duration:.3},0);
+  tl.fromTo('#hook',{opacity:0,y:40},{opacity:1,y:0,duration:.5,ease:'power3.out'},0.1);
+  tl.to('#hook',{opacity:0,y:-30,duration:.4,ease:'power2.in'},3.6);
+  tl.to('#scrim1',{opacity:0,duration:.4},3.8);
+  // --- 8.9s: TERRA À VISTA!
+  tl.to('#flash',{opacity:.85,duration:.08},8.9).to('#flash',{opacity:0,duration:.5},8.98);
+  tl.set('#rain',{opacity:0},8.95).to('#storm',{opacity:0,duration:.6},8.95);
+  tl.to('#sun',{opacity:1,duration:.8},8.95).to('#sun',{opacity:.35,duration:1.2},10.2);
+  tl.fromTo('#stamp',{opacity:0,scale:.4},{opacity:1,scale:1,duration:.35,ease:'back.out(2.2)'},8.95);
+  tl.to('#stamp',{opacity:0,scale:1.15,duration:.3,ease:'power2.in'},9.75);
+  // --- 10.0-13.0: corte 1 (o app)
+  tl.to('#bd1',{opacity:1,duration:.35},10.0);
+  tl.fromTo('#cut1',{opacity:0,y:200},{opacity:1,y:0,duration:.5,ease:'power3.out'},10.05);
+  tl.fromTo('#img1',{y:0},{y:y(120),duration:2.6,ease:'sine.inOut'},10.3);
+  tl.to('#pip',{opacity:1,duration:.3},10.2);
+  tl.to(['#cut1','#bd1'],{opacity:0,duration:.35},12.75);
+  tl.to('#pip',{opacity:0,duration:.25},12.8);
+  tl.to('#sun',{opacity:0,duration:.5},12.8);
+  // --- 13.0-16.8: chip terra firme
+  tl.to('#scrim2',{opacity:1,duration:.3},13.0);
+  tl.fromTo('#chip1',{opacity:0,x:-80},{opacity:1,x:0,duration:.45,ease:'back.out(1.6)'},13.05);
+  tl.to('#chip1',{opacity:0,x:60,duration:.3},16.5);
+  tl.to('#scrim2',{opacity:0,duration:.3},16.6);
+  // --- 16.9-24.1: corte 2 (funcionalidades rolando)
+  tl.to('#bd2',{opacity:1,duration:.35},16.9);
+  tl.fromTo('#cut2',{opacity:0,y:200},{opacity:1,y:0,duration:.5,ease:'power3.out'},16.95);
+  tl.set('#img2',{y:y(0)},16.9);
+  tl.to('#pip',{opacity:1,duration:.3},17.1);
+  // 17-19.8: heroi (4 beneficios)
+  tl.set('#hl2',{top:Math.round(730*S),height:Math.round(460*S)},16.9);
+  tl.to('#hl2',{opacity:1,duration:.3},17.6).to('#hl2',{opacity:0,duration:.25},19.5);
+  // 19.8: rola até leitor por foto com IA
+  tl.set('#lab2s',{textContent:'TIRE UMA FOTO'},19.8).set('#lab2',{textContent:'Leitor da fatura com IA'},19.8);
+  tl.fromTo('#lab2',{opacity:0},{opacity:1,duration:.3,immediateRender:false},19.8);
+  tl.to('#img2',{y:y(4290),duration:.9,ease:'power2.inOut'},19.6);
+  tl.set('#hl2',{top:Math.round(200*S),height:Math.round(400*S)},20.5);
+  tl.to('#hl2',{opacity:1,duration:.3},20.6).to('#hl2',{opacity:0,duration:.25},21.9);
+  // 22.1: rota bola de neve / avalanche
+  tl.set('#lab2s',{textContent:'SUA ROTA'},22.1).set('#lab2',{textContent:'Bola de Neve ou Avalanche'},22.1);
+  tl.fromTo('#lab2',{opacity:0},{opacity:1,duration:.3,immediateRender:false},22.1);
+  tl.to('#img2',{y:y(5300),duration:.8,ease:'power2.inOut'},21.95);
+  tl.set('#hl2',{top:Math.round(160*S),height:Math.round(400*S)},22.75);
+  tl.to('#hl2',{opacity:1,duration:.3},22.8).to('#hl2',{opacity:0,duration:.25},23.8);
+  tl.to(['#cut2','#bd2'],{opacity:0,duration:.3},23.95);
+  tl.to('#pip',{opacity:0,duration:.25},23.95);
+  // --- 24.2-25.0: GRÁTIS
+  tl.fromTo('#gratis',{opacity:0,scale:.3},{opacity:1,scale:1,duration:.3,ease:'back.out(2.5)'},24.25);
+  tl.to('#gratis',{opacity:0,duration:.25},25.05);
+  // --- 25.2-28.6: corte 3 (comecar)
+  tl.to('#bd3',{opacity:1,duration:.3},25.2);
+  tl.fromTo('#cut3',{opacity:0,y:200},{opacity:1,y:0,duration:.45,ease:'power3.out'},25.25);
+  tl.set('#img3',{y:y(0)},25.2);
+  tl.to('#pip',{opacity:1,duration:.3},25.3);
+  tl.set('#hl3',{top:Math.round(1190*S),height:Math.round(150*S)},25.2);
+  tl.to('#hl3',{opacity:1,duration:.3},25.9);
+  tl.fromTo('#hl3',{scale:1},{scale:1.04,duration:.4,yoyo:true,repeat:3,ease:'sine.inOut',immediateRender:false},26.2);
+  tl.to(['#cut3','#bd3','#hl3'],{opacity:0,duration:.3},28.35);
+  tl.to('#pip',{opacity:0,duration:.25},28.35);
+  // --- 28.6-32: final
+  tl.fromTo('#endcard',{opacity:0,y:120},{opacity:1,y:0,duration:.6,ease:'power3.out'},28.6);
+  tl.set({},{},32);
+  window.__timelines = window.__timelines || {};
+  window.__timelines.main = tl;
+})();
+</script>
+</body>
+</html>
