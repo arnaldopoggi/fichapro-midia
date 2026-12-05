@@ -44,6 +44,8 @@ def marca(txt: str, cor: str) -> str:
 
 def montar_html(spec: dict, w: int, h: int, etapa: int = 3) -> str:
     c = CORES.get(spec.get("tipo", "noticia"), CORES["noticia"])
+    if spec.get("icone"):
+        c = {**c, "icone": spec["icone"]}
     vertical = h > w * 1.4
     pad = 84
     tit_len = len(re.sub(r"\*", "", spec["titulo"]))

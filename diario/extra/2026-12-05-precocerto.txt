@@ -1,0 +1,19 @@
+Dúvidas na precificação? Você precisa do aplicativo Preço Certo.
+
+Preço de venda no chute sai caro. Três erros comuns no comércio:
+• Esquecer o ICMS e a ST da compra de outro estado
+• Usar o mesmo preço para varejo e atacado
+• Cadastrar produto com NCM errado
+
+O que o Preço Certo faz:
+✔ Lê o XML da nota e preenche produto, NCM e custo
+✔ Valida o NCM na base da Receita
+✔ Soma ICMS, ST e MVA da compra interestadual
+✔ Monta até 3 tabelas: consumidor, revenda e atacado
+✔ Mostra o preço de hoje e a estimativa de 2027, em PDF ou Excel
+
+Funciona no Simples, no Simples híbrido e no Lucro Presumido. O preço de 2027 é estimativa até a publicação das alíquotas efetivas.
+
+👉 Teste grátis por 7 dias. Link na bio.
+
+#empreendedorismo #pequenasempresas #precodevenda #formacaodepreco #margemdelucro #reformatributaria #joaopessoa #paraiba

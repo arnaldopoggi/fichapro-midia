@@ -1,0 +1,16 @@
+{
+  "tipo": "noticia",
+  "etiqueta": "Preço Certo · formação de preço",
+  "titulo": "*Dúvidas* na precificação?",
+  "corpo": [
+    "Esqueceu o ICMS e a ST da compra de fora?",
+    "Mesmo preço para varejo e atacado?",
+    "Produto cadastrado com NCM errado?"
+  ],
+  "solucao": "Você precisa do aplicativo *Preço Certo*.",
+  "fonte": "Simples, Simples híbrido e Lucro Presumido · teste de 7 dias grátis",
+  "rodape": "Link na bio",
+  "icone": "PREÇO",
+  "numero": "Hoje e 2027",
+  "numero_legenda": "o preço de cada produto, lado a lado, a partir do XML da nota"
+}
