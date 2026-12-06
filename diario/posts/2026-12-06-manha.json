@@ -1,0 +1,11 @@
+{
+  "tipo": "dado",
+  "etiqueta": "Dado do dia · 06/12",
+  "titulo": "A inflação não para. *Seu preço* acompanhou?",
+  "numero": "5,17%",
+  "numero_legenda": "de inflação (IPCA) projetada pelo mercado para 2026",
+  "corpo": ["Para 2027, a projeção subiu para 5,19%", "Selic esperada em 13,75% no fim do ano", "Custo sobe e preço parado vira margem a menos"],
+  "solucao": "Refaça o preço a partir do XML da nota no *Preço Certo*.",
+  "fonte": "Fonte: Banco Central, Boletim Focus, divulgado em 30/11/2026",
+  "rodape": "Salve e revise seus preços"
+}
