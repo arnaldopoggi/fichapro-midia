@@ -1,0 +1,11 @@
+{
+  "tipo": "dado",
+  "etiqueta": "Dado do dia · 08/12",
+  "titulo": "O comércio *encolheu*. Seu estoque percebeu?",
+  "numero": "-1,3%",
+  "numero_legenda": "foi a variação do comércio no 3º trimestre de 2026",
+  "corpo": ["PIB do Brasil recuou 0,4% no trimestre", "Consumo das famílias caiu 0,1%", "Venda mais lenta deixa caixa parado na prateleira"],
+  "solucao": "Veja o que gira e o que encalha no *Oceano de Compras*.",
+  "fonte": "Fonte: IBGE, PIB do 3º tri/2026, divulgado em 02/12/2026",
+  "rodape": "Salve e revise suas compras"
+}
