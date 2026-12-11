@@ -1,0 +1,11 @@
+{
+  "tipo": "noticia",
+  "etiqueta": "Radar do Empresário · 11/12",
+  "titulo": "O varejo *quase parou* em outubro. E o seu estoque?",
+  "numero": "7 de 8",
+  "numero_legenda": "atividades do varejo tiveram queda nas vendas em outubro, frente a setembro",
+  "corpo": ["Só os supermercados cresceram: +1,1% no mês", "Móveis e eletros: -13,6% contra out/2025", "Venda parada vira estoque parado no Natal"],
+  "solucao": "Classifique seu estoque em ABC × XYZ no *Oceano de Compras*.",
+  "fonte": "Fonte: IBGE, PMC de outubro/2026, divulgado em 08/12/2026",
+  "rodape": "Mande para quem compra na sua loja"
+}
