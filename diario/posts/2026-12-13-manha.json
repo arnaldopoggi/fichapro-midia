@@ -1,0 +1,11 @@
+{
+  "tipo": "dado",
+  "etiqueta": "Dado do dia · 13/12",
+  "titulo": "77% da indústria quer adiar a *CBS*. E o seu preço?",
+  "numero": "77%",
+  "numero_legenda": "dos executivos da indústria apoiam adiar a CBS",
+  "corpo": ["71% veem risco à produção e às vendas em 2027", "52% acham que os clientes não estão prontos", "Pelo calendário atual, a CBS começa em jan/2027"],
+  "solucao": "Veja o preço de hoje e a estimativa de 2027 no *Preço Certo*.",
+  "fonte": "Fonte: CNI/Nexus, pesquisa de 7 a 9/12/2026, divulgada em 11/12/2026",
+  "rodape": "Mande para quem cuida dos seus preços"
+}
