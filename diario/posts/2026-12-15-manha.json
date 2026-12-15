@@ -1,0 +1,11 @@
+{
+  "tipo": "dado",
+  "etiqueta": "Dado do dia · 15/12",
+  "titulo": "Os serviços tiveram o *pior outubro* desde 2021. E o seu caixa?",
+  "numero": "-1,3%",
+  "numero_legenda": "no volume de serviços, out/2026 contra out/2025",
+  "corpo": ["Pior resultado nessa comparação desde jun/2021", "Em relação a setembro, queda de 0,3%", "16 das 27 UFs recuaram no mês"],
+  "solucao": "Veja entradas e saídas no fluxo de caixa do *Oceanos Financeiro*.",
+  "fonte": "Fonte: IBGE, PMS de outubro/2026, divulgada em 10/12/2026",
+  "rodape": "Salve para revisar o seu caixa"
+}
