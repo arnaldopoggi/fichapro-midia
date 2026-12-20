@@ -1,0 +1,11 @@
+{
+  "tipo": "dado",
+  "etiqueta": "Dado do dia · 20/12",
+  "titulo": "O mercado vê juro de *13%* até o fim de 2027",
+  "numero": "13%",
+  "numero_legenda": "Selic esperada para o fim de 2027 (mediana Focus)",
+  "corpo": ["Inflação prevista para 2026: 5,20%", "Acima do teto da meta, de 4,5%", "Dinheiro emprestado segue caro em 2027"],
+  "solucao": "Planeje o caixa de 2027 no *Oceanos Financeiro*.",
+  "fonte": "Fonte: Banco Central, Boletim Focus, divulgado em 14/12/2026",
+  "rodape": "Salve para não esquecer"
+}
