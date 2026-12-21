@@ -5,11 +5,14 @@ const fs = require('fs');
 const path = require('path');
 const fonte = (arq) => fs.readFileSync(path.join(__dirname, 'fontes', arq)).toString('base64');
 const AZUL = '#1F2266', OURO = '#B8912F';
+// 'node render_livro.js feed' gera a versão 4:5 (1080x1350) para carrossel no feed.
+const FEED = process.argv[2] === 'feed';
+const ALT = FEED ? 1350 : 1920, PASTA = FEED ? 'feed-livro' : 'stories-livro';
 
 const Q = [
   { tipo: 'capa',
     titulo: 'Se a gente vendeu mais que nunca, por que não sobrou dinheiro?',
-    apoio: 'É a pergunta que abre o livro <i>Gestão Financeira na Média Empresa</i>, de Arnaldo Poggi. Nas próximas telas, cinco ideias dele.' },
+    apoio: 'É a pergunta que abre o livro <i>Gestão Financeira na Média Empresa</i>, de Arnaldo Poggi. ' + (FEED ? 'Arraste para ver cinco ideias dele.' : 'Nas próximas telas, cinco ideias dele.') },
   { titulo: 'A resposta quase nunca está nas vendas',
     apoio: 'Está no capital que a operação exige para existir, no calendário em que o dinheiro entra e sai, no preço que não cobre o prazo concedido e no estoque que dorme no armazém.',
     fecho: 'São coisas mensuráveis e corrigíveis sem capital novo.' },
@@ -66,6 +69,25 @@ li b{font-family:Caslon,serif;font-weight:400;font-size:66px;line-height:.9;colo
 .pe .marca{font-family:Caslon,serif;font-size:45px}
 .pe .fonte{margin-top:14px;font-size:27px;line-height:1.4;color:#c3c5e6}
 .capa .pe{height:270px;padding-top:0;background:none}
+${FEED ? `body{height:1350px}
+.conteudo{top:76px;bottom:216px}
+.capa .conteudo{bottom:170px}
+h1{font-size:80px;margin-top:34px}
+.capa h1{font-size:92px;margin-top:90px}
+.apoio{font-size:37px;margin-top:30px}
+.capa .apoio{font-size:38px}
+.troca{margin-top:44px}
+.troca .para{font-size:128px}
+.troca .de{font-size:84px}
+ol{margin-top:34px}
+li{padding:20px 0;font-size:36px}
+li b{font-size:58px}
+.fecho{font-size:39px}
+.chamada{font-size:40px;padding-top:28px}
+.pe{height:186px;padding-top:34px}
+.pe .marca{font-size:40px}
+.pe .fonte{font-size:25px;margin-top:10px}
+.capa .pe{height:130px}` : ''}
 </style></head><body class="${q.tipo === 'capa' ? 'capa' : ''}">
 <div class="conteudo">
 <div class="topo"><span>${q.tipo === 'capa' && !q.ultimo ? 'Do livro de Arnaldo Poggi' : 'Gestão Financeira na Média Empresa'}</span><span>${i + 1} de ${Q.length}</span></div>
@@ -81,14 +103,14 @@ ${q.chamada ? `<p class="chamada">${q.chamada}</p>` : ''}
 
 (async () => {
   const b = await chromium.launch();
-  fs.mkdirSync(path.join(__dirname, 'stories-livro'), { recursive: true });
+  fs.mkdirSync(path.join(__dirname, PASTA), { recursive: true });
   for (let i = 0; i < Q.length; i++) {
-    const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+    const p = await b.newPage({ viewport: { width: 1080, height: ALT }, deviceScaleFactor: 1 });
     await p.setContent(html(Q[i], i));
     await p.evaluate(() => document.fonts.ready);
     const sobra = await p.evaluate(() => { const c = document.querySelector('.conteudo'); return c.scrollHeight - c.clientHeight; });
     const arq = 'livro-' + String(i + 1).padStart(2, '0') + '.jpg';
-    await p.screenshot({ path: path.join(__dirname, 'stories-livro', arq), type: 'jpeg', quality: 93 });
+    await p.screenshot({ path: path.join(__dirname, PASTA, arq), type: 'jpeg', quality: 93 });
     console.log(sobra > 0 ? 'ESTOUROU ' + sobra : 'ok', arq);
     await p.close();
   }
