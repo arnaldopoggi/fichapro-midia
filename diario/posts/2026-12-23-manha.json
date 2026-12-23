@@ -1,0 +1,15 @@
+{
+  "tipo": "noticia",
+  "etiqueta": "Radar do Empresário · 23/12",
+  "titulo": "A cesta do supermercado subiu *10,5%* em 12 meses",
+  "numero": "R$ 882",
+  "numero_legenda": "custo da cesta de 35 produtos em novembro",
+  "corpo": [
+    "O consumo nos lares cresceu 5,98% no ano a ano",
+    "O cliente compra, mas a reposição pesa mais",
+    "Quem compra mal perde a margem calado"
+  ],
+  "solucao": "O *Oceano de Compras* faz a cotação às cegas.",
+  "fonte": "Fonte: Abras, Consumo nos Lares e AbrasMercado, nov/2026, divulgado em 17/12/2026",
+  "rodape": "Salve para não esquecer"
+}
