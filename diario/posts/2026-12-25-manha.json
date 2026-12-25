@@ -1,0 +1,15 @@
+{
+  "tipo": "noticia",
+  "etiqueta": "Radar do Empresário · 25/12",
+  "titulo": "A inflação chegou a *5,08%*. O seu preço acompanhou?",
+  "numero": "0,67%",
+  "numero_legenda": "IPCA-15 de dezembro, contra 0,22% em novembro",
+  "corpo": [
+    "Em 12 meses, acima do teto da meta de 4,5%",
+    "Seu custo sobe antes do seu preço de venda",
+    "Preço parado com custo subindo come a margem"
+  ],
+  "solucao": "O *Preço Certo* forma o preço a partir do XML da nota.",
+  "fonte": "Fonte: IBGE, IPCA-15 de dez/2026, divulgado em 23/12/2026",
+  "rodape": "Mande para o seu sócio"
+}
