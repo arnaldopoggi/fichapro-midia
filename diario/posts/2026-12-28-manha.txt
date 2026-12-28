@@ -1,0 +1,22 @@
+Daqui a 4 dias a sua nota fiscal já precisa mostrar CBS e IBS, mesmo sem cobrança.
+
+A Receita Federal e o Comitê Gestor do IBS divulgaram um comunicado conjunto em 23/12/2026.
+A partir de 1º/01/2027, as notas devem destacar a CBS com 10,4% e o IBS com 0,1%, aplicando os redutores quando houver.
+Até 28/02/2027 esse destaque é teste: não há incidência nem recolhimento dos novos tributos.
+A cobrança começa em 1º de março de 2027, data que o comunicado chama de definitiva e improrrogável.
+Empresas do Simples Nacional que não optaram pelo regime regular não precisam mudar seus procedimentos agora.
+
+O que isso significa: janeiro e fevereiro são o ensaio. Erro no teste não gera punição para quem segue o Programa de Conformidade.
+
+O que fazer:
+1. Emita uma nota de teste e veja se os campos de CBS e IBS aparecem.
+2. Confira com o contador o NCM dos produtos que mais vendem.
+3. Simule agora quanto o seu preço muda a partir de março.
+
+No Preço Certo você calcula IBS e CBS a partir do XML da nota e vê o preço de hoje e a estimativa de 2027. Teste de 7 dias grátis.
+
+Salve e mande para o seu contador.
+
+Fonte: comunicado conjunto Receita Federal e Comitê Gestor do IBS (Ministério da Fazenda), divulgado em 23/12/2026. Informação geral, não é orientação tributária individual.
+
+#empreendedorismo #pequenasempresas #reformatributaria #cbs #ibs #notafiscal #joaopessoa #nordeste

@@ -1,0 +1,11 @@
+{
+  "tipo": "noticia",
+  "etiqueta": "Radar do Empresário · 28/12",
+  "titulo": "Em 1º de janeiro a nota já sai com *CBS e IBS*",
+  "numero": "10,4% + 0,1%",
+  "numero_legenda": "CBS e IBS destacados na nota, em teste até 28/02",
+  "corpo": ["Sem cobrança até 28/02/2027", "Simples puro: nada muda até 28/02", "Cobrança começa em 1º/03/2027"],
+  "solucao": "Simule o preço com os novos tributos no *Preço Certo*.",
+  "fonte": "Fonte: comunicado conjunto Receita Federal e CGIBS, divulgado em 23/12/2026",
+  "rodape": "Salve e mande para o seu contador"
+}
